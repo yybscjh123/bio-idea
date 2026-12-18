@@ -1,0 +1,13 @@
+interface:
+  display_name: 科研选题
+  short_description: 从兴趣、论文或公开数据发现科学问题，查新并设计第一步验证
+  default_prompt: 用 $bio-idea 从我感兴趣的方向里挑一个值得做的科研问题，查清前人做到了哪一步，告诉我这周先验证什么。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
