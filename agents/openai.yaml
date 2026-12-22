@@ -1,6 +1,6 @@
 interface:
   display_name: "科研选题与文献检索"
-  short_description: "联合检索八个学术与数据来源，核实论文和队列，查新并设计第一步验证"
+  short_description: "整合七个科研模块与八个检索来源，支持选题、假说、查新与方法设计"
   default_prompt: 用 $bio-idea 从我感兴趣的方向里挑一个值得做的科研问题，查清前人做到了哪一步，告诉我这周先验证什么。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
