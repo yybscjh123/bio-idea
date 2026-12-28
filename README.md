@@ -1,46 +1,21 @@
-# bio-idea · 生物医学科研选题与文献检索
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/art/cover-dark.png">
+  <img width="100%" src="./.github/art/cover-light.png" alt="bio-idea · 科研选题与文献检索">
+</picture>
 
-**从一个研究方向、一篇论文或一个公开数据集出发，判断前人做到了哪一步、现有数据能回答什么，以及下一步最值得验证什么。**
+**一篇论文留下了什么问题？现有的公开数据能回答吗？**
 
-`bio-idea` 把 **7 个科研 Skill 和 8 个数据来源** 整合到一个中文入口。装进 Codex 后，可以用中文提问，让它按任务选择检索来源、比较证据、提出可检验的假设。只想查论文或数据集时，也可以直接运行仓库里的 Python 脚本。
+用中文提问，`bio-idea` 会从 **7 个研究模块** 中选择方法，按需查询 **8 个来源**。你可以追到原文、核对数据集，或比较几种解释，再决定先验证哪一个。
 
-[七个科研模块](#融合了哪些-skill) · [安装与验证](#安装与验证) · [功能](#功能) · [八个数据来源](#八个数据来源) · [中文使用案例](#中文使用案例) · [命令行用法](#命令行用法) · [查看结果](#查看结果) · [常见问题](#常见问题)
+<sub>Find related papers and public datasets, compare competing explanations and choose a first test.</sub>
 
-## 融合了哪些 Skill
+[安装与验证](#安装与验证) · [中文案例](#中文使用案例) · [七个模块](#融合了哪些-skill) · [八个来源](#八个数据来源) · [命令行](#命令行用法) · [常见问题](#常见问题) · [反馈](#反馈与贡献)
 
-仓库只注册一个入口 [`$bio-idea`](SKILL.md)。七个模块的指南、配套参考资料、模板和脚本都在 [modules/](modules) 里。用中文描述任务即可自动选择，也可以直接点名某个模块。只查数据时直接走数据库接口，不必跑完所有研究流程。
+### 先看一个容易踩的坑
 
-| 什么时候用 | 来源与内置模块 | 具体做什么 | 可以得到什么 |
-| --- | --- | --- | --- |
-| 有几个方向，想决定先做哪个 | Anthropic · [scientific-problem-selection](modules/scientific-problem-selection/GUIDE.md) | 梳理研究价值、主要风险、成功标准、哪些条件先固定、哪些保留弹性 | 风险矩阵、决策树、转向或停止条件 |
-| 几个想法只是换了数据集，想突破思路 | Orchestra Research · [creative-thinking-for-research](modules/creative-thinking-for-research/GUIDE.md) | 用重述问题、类比、反转前提、改变限制等八种框架生成新切入点 | 不同的问题表述、可检验的预测、类比失效条件 |
-| 想找一个有证据支持的医学研究空白 | AIPOCH · [medical-research-gap-finder](modules/medical-research-gap-finder/GUIDE.md) | 按八步界定范围、核查研究与冲突、淘汰伪缺口、判断证据强度和可行性 | 证据表、被排除的伪缺口、优先机会和研究设计 |
-| 看到反常现象，想知道哪些解释能被区分 | K-Dense · [hypothesis-generation](modules/hypothesis-generation/GUIDE.md) | 区分观察和推测，建立竞争假说、测量定义、反例、阴性对照与复核方案 | [假说记录和预测矩阵模板](modules/hypothesis-generation/assets)、结构检查、预注册草案 |
-| 已有多个备选方案，需要比较和反方意见 | K-Dense · [scientific-brainstorming](modules/scientific-brainstorming/GUIDE.md) | 先收集想法再聚类，逐项审查偏差、可行性与分歧，检查改变权重是否会改变排序 | 会话登记、评价矩阵、敏感性分析和决策记录 |
-| 想设计一个 AI 方法，担心无法落地 | Microsoft ResearchStudio · [idea-spark](modules/idea-spark/GUIDE.md) | 从文献定位瓶颈，构造方法，检索同机制不同名称的先例，检查证伪条件与可实施性 | 方法卡片、评审记录或未通过验证的原因 |
-| 已经有具体创新点，想判断是否撞题 | Microsoft ResearchStudio · [scoop-check](modules/scoop-check/GUIDE.md) | 按问题、机制、关键洞察、应用领域四个维度分解主张，做三组检索，筛选后回到全文核对 | 七步查新记录、最接近的工作、重叠范围与剩余差异 |
+> `$bio-idea` 查一下 GEO 的 GSE301720。这里有几个数据集、几条样本记录？这些记录能当作独立患者吗？请给出判断依据。
 
-**Anthropic 选题方法保留了九份专题指南。** 新课题可以从[问题启发](modules/scientific-problem-selection/references/01-intuition-pumps.md)、[风险评估](modules/scientific-problem-selection/references/02-risk-assessment.md)、[成功标准](modules/scientific-problem-selection/references/03-optimization-function.md)和[参数取舍](modules/scientific-problem-selection/references/04-parameter-strategy.md)入手。项目卡住时可用[决策树](modules/scientific-problem-selection/references/05-decision-tree.md)、[逆境预案](modules/scientific-problem-selection/references/06-adversity-planning.md)和[问题反转](modules/scientific-problem-selection/references/07-problem-inversion.md)。要把方案讲清楚还有[综合表达](modules/scientific-problem-selection/references/08-integration-synthesis.md)和[完整框架](modules/scientific-problem-selection/references/09-meta-framework.md)。
-
-**配套检索工具也已放进仓库。** Scoop Check 用到的 [Microsoft Paper Search](modules/paper-search/GUIDE.md) 是内部组件，无需另装。它支持按年份检索、跨库去重、记录来源和排序，可按任务使用 DBLP、OpenReview 等计算机科学来源。生物医学检索仍可单独调用[八个数据来源](#八个数据来源)。两套检索工具的参数和覆盖范围各不相同。
-
-### 例子 · 从一句想法走到可验证的问题
-
-> $bio-idea 我想用公开数据研究乳腺癌的空间转录组。先用 Anthropic 的方法判断什么问题值得做，再用 AIPOCH 核查证据缺口。对最有希望的一个方向，用 Scoop Check 查新，用 K-Dense 列出两个竞争假说。请给出真实文献、候选 GSE 编号，以及什么结果会让我停止投入。
-
-这个请求会让前一步的结果成为下一步的输入。选题阶段确定要解释的现象，缺口分析找出还没被充分比较的条件，查新阶段把这些条件与具体论文逐篇对照。最后，假说模块列出在同一份数据上能区分两种解释的观察。如果找不到关键对照，会标明缺少的证据。
-
-### 直接指定一个模块
-
-| 目标 | 可复制的提问 |
-| --- | --- |
-| 课题遇阻 | `$bio-idea 用 Anthropic 的决策树分析，如果找不到外部验证队列，现有项目还能回答什么更小的问题？` |
-| 换个视角 | `$bio-idea 用 Orchestra 的问题反转和跨学科类比，提出三个不同的模型评测思路，并写出各自可能失败的条件。` |
-| 判断缺口 | `$bio-idea 用 AIPOCH 审查肿瘤微环境研究中有哪些证据冲突。先核对文献，再解释哪些只是研究对象不同。` |
-| 比较解释 | `$bio-idea 使用 hypothesis-generation，比较细胞比例差异和细胞状态变化两种解释，生成预测矩阵并校验字段。` |
-| 方案取舍 | `$bio-idea 用 scientific-brainstorming 比较按时间验证与按医院验证的优缺点，给出反方意见，保留没解决的分歧。` |
-| 设计 AI 方法 | `$bio-idea 用 Idea Spark 针对跨医院数据偏移提出一个预测模型评估方法。只有一张消费级显卡，请写出最简单的基线和失败条件。` |
-| 论文查新 | `$bio-idea 用 Scoop Check 核查“用组织区域而非整张切片做外部验证”这个创新主张。区分仅有摘要的线索与读过全文的证据。` |
+[这条 GEO 记录](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301720) 对应 **1 个数据集、8 条样本记录**。要数患者，还得查样本与个体的对应关系。可以对照[脚本输出里的两个字段](#3-在-codex-里试一次)，检查自己的检索结果。
 
 ## 安装与验证
 
@@ -100,6 +75,42 @@ python3 "$HOME/.agents/skills/bio-idea/scripts/bio.py" run idea-spark run check_
 > $bio-idea 请用内置脚本查 GEO 的 GSE301720。给出物种、样本记录数、原始链接和结果文件位置。不要下载表达矩阵。
 
 用 [GSE301720 的 GEO 记录](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301720) 做测试时，返回的是 **1 个数据集、8 条人类样本记录**。这里有两个不同的计数，`run.json` 里的 `retrieved` 为 1，`results.csv` 里的 `sample_records` 为 8。要判断有多少独立患者，还需要核对样本与个体的对应关系。
+
+## 融合了哪些 Skill
+
+仓库只注册一个入口 [`$bio-idea`](SKILL.md)。七个模块的指南、配套参考资料、模板和脚本都在 [modules/](modules) 里。用中文描述任务即可自动选择，也可以直接点名某个模块。只查数据时直接走数据库接口，不必跑完所有研究流程。
+
+| 什么时候用 | 来源与内置模块 | 具体做什么 | 可以得到什么 |
+| --- | --- | --- | --- |
+| 有几个方向，想决定先做哪个 | Anthropic · [scientific-problem-selection](modules/scientific-problem-selection/GUIDE.md) | 梳理研究价值、主要风险、成功标准、哪些条件先固定、哪些保留弹性 | 风险矩阵、决策树、转向或停止条件 |
+| 几个想法只是换了数据集，想突破思路 | Orchestra Research · [creative-thinking-for-research](modules/creative-thinking-for-research/GUIDE.md) | 用重述问题、类比、反转前提、改变限制等八种框架生成新切入点 | 不同的问题表述、可检验的预测、类比失效条件 |
+| 想找一个有证据支持的医学研究空白 | AIPOCH · [medical-research-gap-finder](modules/medical-research-gap-finder/GUIDE.md) | 按八步界定范围、核查研究与冲突、淘汰伪缺口、判断证据强度和可行性 | 证据表、被排除的伪缺口、优先机会和研究设计 |
+| 看到反常现象，想知道哪些解释能被区分 | K-Dense · [hypothesis-generation](modules/hypothesis-generation/GUIDE.md) | 区分观察和推测，建立竞争假说、测量定义、反例、阴性对照与复核方案 | [假说记录和预测矩阵模板](modules/hypothesis-generation/assets)、结构检查、预注册草案 |
+| 已有多个备选方案，需要比较和反方意见 | K-Dense · [scientific-brainstorming](modules/scientific-brainstorming/GUIDE.md) | 先收集想法再聚类，逐项审查偏差、可行性与分歧，检查改变权重是否会改变排序 | 会话登记、评价矩阵、敏感性分析和决策记录 |
+| 想设计一个 AI 方法，担心无法落地 | Microsoft ResearchStudio · [idea-spark](modules/idea-spark/GUIDE.md) | 从文献定位瓶颈，构造方法，检索同机制不同名称的先例，检查证伪条件与可实施性 | 方法卡片、评审记录或未通过验证的原因 |
+| 已经有具体创新点，想判断是否撞题 | Microsoft ResearchStudio · [scoop-check](modules/scoop-check/GUIDE.md) | 按问题、机制、关键洞察、应用领域四个维度分解主张，做三组检索，筛选后回到全文核对 | 七步查新记录、最接近的工作、重叠范围与剩余差异 |
+
+**Anthropic 选题方法保留了九份专题指南。** 新课题可以从[问题启发](modules/scientific-problem-selection/references/01-intuition-pumps.md)、[风险评估](modules/scientific-problem-selection/references/02-risk-assessment.md)、[成功标准](modules/scientific-problem-selection/references/03-optimization-function.md)和[参数取舍](modules/scientific-problem-selection/references/04-parameter-strategy.md)入手。项目卡住时可用[决策树](modules/scientific-problem-selection/references/05-decision-tree.md)、[逆境预案](modules/scientific-problem-selection/references/06-adversity-planning.md)和[问题反转](modules/scientific-problem-selection/references/07-problem-inversion.md)。要把方案讲清楚还有[综合表达](modules/scientific-problem-selection/references/08-integration-synthesis.md)和[完整框架](modules/scientific-problem-selection/references/09-meta-framework.md)。
+
+**配套检索工具也已放进仓库。** Scoop Check 用到的 [Microsoft Paper Search](modules/paper-search/GUIDE.md) 是内部组件，无需另装。它支持按年份检索、跨库去重、记录来源和排序，可按任务使用 DBLP、OpenReview 等计算机科学来源。生物医学检索仍可单独调用[八个数据来源](#八个数据来源)。两套检索工具的参数和覆盖范围各不相同。
+
+### 例子 · 从一句想法走到可验证的问题
+
+> $bio-idea 我想用公开数据研究乳腺癌的空间转录组。先用 Anthropic 的方法判断什么问题值得做，再用 AIPOCH 核查证据缺口。对最有希望的一个方向，用 Scoop Check 查新，用 K-Dense 列出两个竞争假说。请给出真实文献、候选 GSE 编号，以及什么结果会让我停止投入。
+
+这个请求会让前一步的结果成为下一步的输入。选题阶段确定要解释的现象，缺口分析找出还没被充分比较的条件，查新阶段把这些条件与具体论文逐篇对照。最后，假说模块列出在同一份数据上能区分两种解释的观察。如果找不到关键对照，会标明缺少的证据。
+
+### 直接指定一个模块
+
+| 目标 | 可复制的提问 |
+| --- | --- |
+| 课题遇阻 | `$bio-idea 用 Anthropic 的决策树分析，如果找不到外部验证队列，现有项目还能回答什么更小的问题？` |
+| 换个视角 | `$bio-idea 用 Orchestra 的问题反转和跨学科类比，提出三个不同的模型评测思路，并写出各自可能失败的条件。` |
+| 判断缺口 | `$bio-idea 用 AIPOCH 审查肿瘤微环境研究中有哪些证据冲突。先核对文献，再解释哪些只是研究对象不同。` |
+| 比较解释 | `$bio-idea 使用 hypothesis-generation，比较细胞比例差异和细胞状态变化两种解释，生成预测矩阵并校验字段。` |
+| 方案取舍 | `$bio-idea 用 scientific-brainstorming 比较按时间验证与按医院验证的优缺点，给出反方意见，保留没解决的分歧。` |
+| 设计 AI 方法 | `$bio-idea 用 Idea Spark 针对跨医院数据偏移提出一个预测模型评估方法。只有一张消费级显卡，请写出最简单的基线和失败条件。` |
+| 论文查新 | `$bio-idea 用 Scoop Check 核查“用组织区域而非整张切片做外部验证”这个创新主张。区分仅有摘要的线索与读过全文的证据。` |
 
 ## 功能
 
@@ -253,3 +264,7 @@ git -C "$HOME/.agents/skills/bio-idea" pull --ff-only
 感谢 Anthropic、Orchestra Research、AIPOCH、K-Dense 和 Microsoft ResearchStudio。各上游组件保留各自的许可声明。可在[第三方来源和修改说明](THIRD_PARTY_NOTICES.md)查看固定版本、原仓库、许可证和适配范围。每个模块的入口改为 `GUIDE.md`，因此安装后只会注册一个 `$bio-idea`。
 
 [数据库调用指南](references/databases.md) · [模块调用说明](references/modules.md) · [文件校验清单](modules/manifest.json) · [离线测试](tests/test_bundle.py)
+
+## 反馈与贡献
+
+遇到检索问题时，请提供公开查询词或数据集编号、来源名称和报错摘要。请勿粘贴密钥、未发表课题或患者资料。 [反馈问题](https://github.com/yybscjh123/bio-idea/issues/new/choose) · [本地检查与贡献说明](.github/CONTRIBUTING.md) · [自动检查记录](https://github.com/yybscjh123/bio-idea/actions/workflows/checks.yml)
